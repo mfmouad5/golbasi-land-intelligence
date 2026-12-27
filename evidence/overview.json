@@ -1,0 +1,130 @@
+{
+  "shape": [
+    289,
+    151
+  ],
+  "policy": {
+    "baseline": [
+      "zoning",
+      "emsal",
+      "gabari",
+      "parcel_area_m2",
+      "title_status",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "ntl",
+      "elevation",
+      "slope",
+      "builtup_share",
+      "tree_share",
+      "crop_share",
+      "builtup_change",
+      "dist_main_road",
+      "dist_transport",
+      "dist_school",
+      "dist_hospital",
+      "dist_park",
+      "dist_water",
+      "dist_centre"
+    ],
+    "prespecified_reduced_sensitivity": [
+      "zoning",
+      "emsal",
+      "gabari",
+      "parcel_area_m2",
+      "title_status",
+      "ndvi",
+      "ndbi",
+      "mndwi",
+      "ntl",
+      "elevation",
+      "slope",
+      "builtup_share",
+      "tree_share",
+      "crop_share",
+      "dist_main_road",
+      "dist_transport",
+      "dist_school",
+      "dist_water",
+      "dist_centre"
+    ],
+    "reduced_exclusions": {
+      "dist_park": "strong Pearson association with school distance; test redundancy",
+      "dist_hospital": "high VIF, association with centre distance, boundary uncertainty",
+      "builtup_change": "strong Spearman association with builtup_share; historical redundancy"
+    }
+  },
+  "histograms": {
+    "unit_tl_m2": [
+      {
+        "Start": 0,
+        "Listings": 5
+      },
+      {
+        "Start": 1500,
+        "Listings": 33
+      },
+      {
+        "Start": 3000,
+        "Listings": 60
+      },
+      {
+        "Start": 6000,
+        "Listings": 92
+      },
+      {
+        "Start": 12000,
+        "Listings": 40
+      },
+      {
+        "Start": 24000,
+        "Listings": 59
+      }
+    ],
+    "parcel_area_m2": [
+      {
+        "Start": 0,
+        "Listings": 85
+      },
+      {
+        "Start": 500,
+        "Listings": 68
+      },
+      {
+        "Start": 1000,
+        "Listings": 41
+      },
+      {
+        "Start": 1500,
+        "Listings": 66
+      },
+      {
+        "Start": 2500,
+        "Listings": 18
+      },
+      {
+        "Start": 5000,
+        "Listings": 6
+      },
+      {
+        "Start": 10000,
+        "Listings": 5
+      }
+    ]
+  },
+  "zoning_counts": [
+    {
+      "Zoning group": "Konut",
+      "Listings": 220
+    },
+    {
+      "Zoning group": "Villa",
+      "Listings": 35
+    },
+    {
+      "Zoning group": "Other categories combined",
+      "Listings": 34
+    }
+  ]
+}

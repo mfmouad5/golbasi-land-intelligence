@@ -1,0 +1,17 @@
+{
+  "required_files": [
+    "INPUT_MANIFEST.json",
+    "approved_snapshot/inputs/Golbasi_OSM_Layers.zip",
+    "approved_snapshot/inputs/Golbasi_Sentinel2_RGB_2026-12-18.tif",
+    "approved_snapshot/inputs/Golbasi_gee_coverage_QA_30m.tif",
+    "approved_snapshot/inputs/Golbasi_gee_features_30m.tif",
+    "approved_snapshot/inputs/golbasi_boundary.geojson",
+    "maps/generation.json",
+    "maps/gis/konut_1000_e030_valuation.tif",
+    "maps/gis/konut_1500_e015_valuation.tif",
+    "maps/gis/konut_1500_e020_valuation.tif",
+    "maps/gis/support_flags.tif",
+    "model/final_pipeline.joblib",
+    "model/prediction_schema.json"
+  ]
+}

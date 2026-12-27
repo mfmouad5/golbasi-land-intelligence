@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Cite the verified release using the DOI when assigned."
+title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
+type: software
+version: "1.0.0"
+license: MIT
+abstract: "Gölbaşı Land Intelligence combines buffered spatial validation, local GIS feature engineering, LightGBM asking-price prediction, and interactive district-scale reference valuation. CME434 Geographic Information Systems. Academic supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab."
+authors:
+  - given-names: Mouad
+    family-names: FADIL
+    affiliation: "Department of Computer Engineering, Karabük University"
+  - given-names: Mamadou
+    family-names: Thiandoum
+    affiliation: "Department of Computer Engineering, Karabük University"
+  - given-names: Ezzaldeen
+    family-names: SHARAHA
+    affiliation: "Department of Computer Engineering, Karabük University"
+  - given-names: Abdulmalek
+    family-names: Alghazawi
+    affiliation: "Department of Computer Engineering, Karabük University"
+keywords:
+  - geographical information systems
+  - land parcel valuation
+  - spatial cross-validation
+  - LightGBM
+  - SHAP
+  - Gölbaşı
+  - Türkiye

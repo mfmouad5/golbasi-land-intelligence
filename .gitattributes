@@ -1,0 +1,6 @@
+# Preserve the reviewed bytes across Git clients.
+* -text
+# Keep vendor line endings and intentional Markdown breaks in report templates.
+app/webgis/assets/leaflet/** whitespace=cr-at-eol
+science/finalize_mapping.py whitespace=-blank-at-eol
+src/golbasi/report.py whitespace=-blank-at-eol

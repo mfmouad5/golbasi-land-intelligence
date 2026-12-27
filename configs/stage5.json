@@ -1,0 +1,14 @@
+{
+  "seed": 434,
+  "model_threads": 2,
+  "inner_folds": 3,
+  "spatial_seeds": 32,
+  "buffer_m": 1000,
+  "block_m": 5000,
+  "minimum_inner_train": 30,
+  "minimum_inner_validation": 10,
+  "rare_category_min_count": 2,
+  "trials_per_arm": 8,
+  "tuning_metric": "pooled_rmse_tl_m2",
+  "log_inverse": "exp"
+}

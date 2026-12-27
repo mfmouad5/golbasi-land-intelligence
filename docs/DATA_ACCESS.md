@@ -1,0 +1,9 @@
+# Data access and runtime contract
+
+Three distinct workflows apply. Synthetic fixtures and aggregate evidence ship with source. For local public-mode operation, request the approved GIS and model pack through the academic project owner after redistribution and privacy review. Exact training and validation require authorized access to the frozen research handover, including the original data, OOF references, flags and splits. Access to raw listing materials is limited to the private academic process.
+
+The exact 13-file runtime allowlist is [runtime_files.json](../configs/runtime_files.json). An operator-generated `assets.json` records the SHA-256 of each file, and its own digest is pinned independently for hosted startup. The tested pack occupied 333,338,425 bytes. It comprises the district polygon, approved OSM vectors, two aligned GEE rasters and Sentinel RGB imagery, three approved valuation GeoTIFFs, categorical support flags, the pipeline, prediction schema and reduced manifests. Fine support tiles disclose spatial support patterns. Inspect inference risk before public access. Keep precise site-distance diagnostics, listings, full research manifests and the full GeoPackage in private storage.
+
+GitHub and Zenodo candidates contain source, adjusted documentation, aggregate results and reviewed figures. They contain no runtime archive. The largest single raster is approximately 143 MiB, beyond GitHub’s normal 100 MiB file limit. A provisioned, access-controlled artifact resource is the planned runtime distribution route. There is no approved download URL. [GitHub large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+Record-level releases require explicit approval of columns, terms of use and disclosure risk. The private academic appendix is maintained separately.

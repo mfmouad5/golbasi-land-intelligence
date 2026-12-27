@@ -1,0 +1,42 @@
+{
+  "status": "user_approved",
+  "baseline": "konut_1500_e015",
+  "parcel_profiles": [
+    {
+      "id": "konut_1500_e015",
+      "zoning": "Konut",
+      "parcel_area_m2": 1500,
+      "emsal": 0.15,
+      "gabari": "6.50",
+      "title_status": "Müstakil Tapulu"
+    },
+    {
+      "id": "konut_1500_e020",
+      "zoning": "Konut",
+      "parcel_area_m2": 1500,
+      "emsal": 0.2,
+      "gabari": "6.50",
+      "title_status": "Müstakil Tapulu"
+    },
+    {
+      "id": "konut_1000_e030",
+      "zoning": "Konut",
+      "parcel_area_m2": 1000,
+      "emsal": 0.3,
+      "gabari": "6.50",
+      "title_status": "Müstakil Tapulu"
+    }
+  ],
+  "matched_emsal": "konut_1500_e020",
+  "limited_direct_training_support": "konut_1000_e030",
+  "common_rules": {
+    "pixel_size_m": 30,
+    "crs": "EPSG:32636",
+    "inclusion": "exact district covers cell center",
+    "minimum_selected_raster_weighted_coverage": 0.95,
+    "training_distance_flag": "distance exceeds empirical 95th percentile of leave-one-site-out nearest neighbor among unique approved projected training sites",
+    "out_of_range_flag": "selected predictor falls outside min/max of observed training values",
+    "index": "100 times estimate divided by median estimate across valid cells for the same profile",
+    "conservative_mask": "eligible and full selected raster support and no predictor range, sample distance, or selected OSM query-edge flags"
+  }
+}

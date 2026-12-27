@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: golbasi-land-intelligence
+    runtime: docker
+    plan: standard
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: GOLBASI_BROWSER_ORIGIN
+        sync: false
+      - key: GOLBASI_ASSET_URL
+        sync: false
+      - key: GOLBASI_ASSET_ARCHIVE_SHA256
+        sync: false
+      - key: GOLBASI_ASSET_MANIFEST_SHA256
+        sync: false

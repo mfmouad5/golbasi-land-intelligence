@@ -1,0 +1,100 @@
+{
+  "zoning": {
+    "missing": 0,
+    "available": 289
+  },
+  "emsal": {
+    "missing": 0,
+    "available": 289
+  },
+  "gabari": {
+    "missing": 0,
+    "available": 289
+  },
+  "parcel_area_m2": {
+    "missing": 0,
+    "available": 289
+  },
+  "title_status": {
+    "missing": 0,
+    "available": 289
+  },
+  "ndvi": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "ndbi": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "mndwi": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "ntl": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "elevation": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "slope": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "builtup_share": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "tree_share": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "crop_share": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "builtup_change": {
+    "missing": 0,
+    "available": 289,
+    "minimum_coverage": 1.0
+  },
+  "dist_main_road": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_transport": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_school": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_hospital": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_park": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_water": {
+    "missing": 0,
+    "available": 289
+  },
+  "dist_centre": {
+    "missing": 0,
+    "available": 289
+  }
+}

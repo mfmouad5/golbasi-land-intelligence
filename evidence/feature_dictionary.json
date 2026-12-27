@@ -1,0 +1,112 @@
+{
+  "zoning": {
+    "Description": "listing İmar Durumu",
+    "Unit": "nominal category",
+    "Source and period": "listing İmar Durumu"
+  },
+  "emsal": {
+    "Description": "listing Kaks (Emsal)",
+    "Unit": "ratio",
+    "Source and period": "listing Kaks (Emsal)"
+  },
+  "gabari": {
+    "Description": "listing Gabari, including Serbest",
+    "Unit": "categorical token",
+    "Source and period": "listing Gabari, including Serbest"
+  },
+  "parcel_area_m2": {
+    "Description": "listing m²",
+    "Unit": "m²",
+    "Source and period": "listing m²"
+  },
+  "title_status": {
+    "Description": "listing Tapu Durumu",
+    "Unit": "nominal category",
+    "Source and period": "listing Tapu Durumu"
+  },
+  "ndvi": {
+    "Description": "Sentinel-2 SR Jun–Sep 2026, vegetation index",
+    "Unit": "index",
+    "Source and period": "Sentinel-2 SR Jun–Sep 2026, vegetation index"
+  },
+  "ndbi": {
+    "Description": "Sentinel-2 SR Jun–Sep 2026, built-up index",
+    "Unit": "index",
+    "Source and period": "Sentinel-2 SR Jun–Sep 2026, built-up index"
+  },
+  "mndwi": {
+    "Description": "Sentinel-2 SR Jun–Sep 2026, water index",
+    "Unit": "index",
+    "Source and period": "Sentinel-2 SR Jun–Sep 2026, water index"
+  },
+  "ntl": {
+    "Description": "VIIRS monthly 2025 weighted radiance",
+    "Unit": "nW/cm²/sr",
+    "Source and period": "VIIRS monthly 2025 weighted radiance"
+  },
+  "elevation": {
+    "Description": "SRTM 2000 DEM",
+    "Unit": "m",
+    "Source and period": "SRTM 2000 DEM"
+  },
+  "slope": {
+    "Description": "native SRTM terrain slope",
+    "Unit": "degrees",
+    "Source and period": "native SRTM terrain slope"
+  },
+  "builtup_share": {
+    "Description": "WorldCover 2021 class 50",
+    "Unit": "fraction",
+    "Source and period": "WorldCover 2021 class 50"
+  },
+  "tree_share": {
+    "Description": "WorldCover 2021 class 10",
+    "Unit": "fraction",
+    "Source and period": "WorldCover 2021 class 10"
+  },
+  "crop_share": {
+    "Description": "WorldCover 2021 class 40",
+    "Unit": "fraction",
+    "Source and period": "WorldCover 2021 class 40"
+  },
+  "builtup_change": {
+    "Description": "GHSL 2020 minus 2000",
+    "Unit": "m²/native 100 m cell",
+    "Source and period": "GHSL 2020 minus 2000"
+  },
+  "dist_main_road": {
+    "Description": "OSM selected main road classes",
+    "Unit": "m",
+    "Source and period": "OSM selected main road classes"
+  },
+  "dist_transport": {
+    "Description": "OSM excluding railway=proposed",
+    "Unit": "m",
+    "Source and period": "OSM excluding railway=proposed"
+  },
+  "dist_school": {
+    "Description": "OSM education facilities incl. kindergarten/university",
+    "Unit": "m",
+    "Source and period": "OSM education facilities incl. kindergarten/university"
+  },
+  "dist_hospital": {
+    "Description": "OSM hospital tags",
+    "Unit": "m",
+    "Source and period": "OSM hospital tags"
+  },
+  "dist_park": {
+    "Description": "OSM leisure=park",
+    "Unit": "m",
+    "Source and period": "OSM leisure=park"
+  },
+  "dist_water": {
+    "Description": "OSM water features and selected waterways",
+    "Unit": "m",
+    "Source and period": "OSM water features and selected waterways"
+  },
+  "dist_centre": {
+    "Description": "Distance to the approved OSM Gölbaşı centre feature",
+    "Unit": "m",
+    "Source and period": "Distance to the approved OSM Gölbaşı centre feature"
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gölbaşı map</title>
+<style>
+html,body{margin:0;background:#e8ede9}iframe{width:100%;height:inherit;display:block;border:0}
+</style>
+</head>
+<body>
+<iframe id="map" title="Interactive Gölbaşı map" sandbox="allow-scripts allow-same-origin"></iframe>
+<script>
+const map = document.getElementById("map");
+let previous;
+function send(type, data={}) {
+  parent.postMessage({isStreamlitMessage:true,type,...data}, window.location.origin);
+}
+window.addEventListener("message", e => {
+  if (e.origin !== window.location.origin) return;
+  if (e.source === parent && e.data.type === "streamlit:render") {
+    const {html, height} = e.data.args;
+    if (html !== previous) { map.srcdoc = html; previous = html; }
+    document.body.style.height = height + "px";
+    send("streamlit:setFrameHeight",{height});
+  } else if (e.source === map.contentWindow && e.data.type === "golbasi:selection") {
+    send("streamlit:setComponentValue",{value:e.data.value,dataType:"json"});
+  }
+});
+send("streamlit:componentReady",{apiVersion:1});
+</script>
+</body>
+</html>

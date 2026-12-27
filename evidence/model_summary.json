@@ -1,0 +1,33 @@
+{
+  "selected_arm": "LGBM_19_log",
+  "selected_predictors": [
+    "zoning",
+    "emsal",
+    "gabari",
+    "parcel_area_m2",
+    "title_status",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "ntl",
+    "elevation",
+    "slope",
+    "builtup_share",
+    "tree_share",
+    "crop_share",
+    "dist_main_road",
+    "dist_transport",
+    "dist_school",
+    "dist_water",
+    "dist_centre"
+  ],
+  "selected_hyperparameters": {
+    "n_estimators": 160,
+    "num_leaves": 15,
+    "learning_rate": 0.06,
+    "min_child_samples": 12,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 3.0
+  }
+}

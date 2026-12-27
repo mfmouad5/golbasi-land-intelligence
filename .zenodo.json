@@ -1,0 +1,34 @@
+{
+  "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>Gölbaşı Land Intelligence is a CME434 Geographic Information Systems research prototype from the Department of Computer Engineering, Karabük University. It combines GIS feature extraction, nested spatial validation and LightGBM land asking-price predictions with an interactive Web GIS. The repository includes code, notebooks and aggregate evidence. Exact reproduction requires authorized research inputs.</p><p>Academic supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.</p><p>The MIT license applies to the team’s original source code. Third-party components, research data and derived GIS assets retain their separate terms.</p>",
+  "creators": [
+    {
+      "name": "FADIL, Mouad",
+      "affiliation": "Department of Computer Engineering, Karabük University"
+    },
+    {
+      "name": "Thiandoum, Mamadou",
+      "affiliation": "Department of Computer Engineering, Karabük University"
+    },
+    {
+      "name": "SHARAHA, Ezzaldeen",
+      "affiliation": "Department of Computer Engineering, Karabük University"
+    },
+    {
+      "name": "Alghazawi, Abdulmalek",
+      "affiliation": "Department of Computer Engineering, Karabük University"
+    }
+  ],
+  "keywords": [
+    "GIS",
+    "land parcel valuation",
+    "spatial cross-validation",
+    "LightGBM",
+    "SHAP",
+    "Gölbaşı",
+    "Türkiye"
+  ],
+  "license": "MIT"
+}
