@@ -8,8 +8,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {".dockerignore", ".gitattributes", ".gitignore", ".zenodo.json", "CITATION.cff", "Dockerfile",
               "LICENSE", "README.md", "host-start.sh", "render.yaml",
-              "requirements-notebooks.txt", "requirements.txt", "run-local.sh"}
-TEXT_TYPES = {".py", ".md", ".json", ".yaml", ".cff", ".html", ".css", ".js", ".csv", ".ipynb", ".txt", ".sh"}
+              "requirements-notebooks.txt", "requirements.txt", "run-local.sh", "streamlit_app.py",
+              "packages.txt", ".streamlit/config.toml"}
+TEXT_TYPES = {".py", ".md", ".json", ".yaml", ".cff", ".html", ".css", ".js", ".csv", ".ipynb", ".txt", ".sh", ".toml"}
 DATA = {"evidence/feature_dictionary.json", "evidence/feature_coverage.json", "evidence/coverage_summary.json",
         "evidence/global_moran_results.csv", "evidence/model_comparison_by_fold.csv",
         "evidence/model_comparison_pooled.csv", "evidence/model_summary.json", "evidence/overview.json",
@@ -19,7 +20,7 @@ FIGURES = {"figures/02-interactive-gis-map.png", "figures/08-land-price-index.pn
 PATTERNS = re.compile(rb"/(?:Users|home)/[A-Za-z0-9._-]+/|[A-Z]:\\Users\\|"
                       rb"https?://(?:[a-z]+\.)?(?:sahibinden|hepsiemlak|emlakjet)\.com/|"
                       rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|"
-                      rb"AKIA[A-Z0-9]{16}|doi\.org/10\.5281/zenodo\.\d+")
+                      rb"AKIA[A-Z0-9]{16}|github_pat_[A-Za-z0-9_]{45,}|doi\.org/10\.5281/zenodo\.\d+")
 
 
 def classification(path):
@@ -33,7 +34,7 @@ def classification(path):
     if folder == "app" and path.parts[:4] == ("app", "webgis", "assets", "leaflet"):
         if path.name == "LICENSE" or path.suffix in (".css", ".js", ".png"):
             return "Redistributed Leaflet dependency with BSD notice"
-    if folder in {"app", "src", "science", "tests"} and path.suffix in (".py", ".html"):
+    if folder in {"app", "src", "science", "tests"} and path.suffix in (".py", ".html", ".js"):
         return "Reviewed source without embedded source records"
     if folder == "configs" and path.suffix == ".json":
         return "Approved rule and runtime configuration"

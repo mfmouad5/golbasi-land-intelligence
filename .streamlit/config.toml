@@ -1,0 +1,15 @@
+[server]
+enableStaticServing = false
+enableAgentApi = false
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 2
+maxMessageSize = 16
+fileWatcherType = "none"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"

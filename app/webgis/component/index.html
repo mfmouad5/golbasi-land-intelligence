@@ -11,19 +11,34 @@ html,body{margin:0;background:#e8ede9}iframe{width:100%;height:inherit;display:b
 <iframe id="map" title="Interactive Gölbaşı map" sandbox="allow-scripts allow-same-origin"></iframe>
 <script>
 const map = document.getElementById("map");
-let previous;
+let previous, scope, selection = null, request = null;
 function send(type, data={}) {
   parent.postMessage({isStreamlitMessage:true,type,...data}, window.location.origin);
 }
 window.addEventListener("message", e => {
   if (e.origin !== window.location.origin) return;
   if (e.source === parent && e.data.type === "streamlit:render") {
-    const {html, height} = e.data.args;
-    if (html !== previous) { map.srcdoc = html; previous = html; }
+    const {html, height, scope: newScope, reply} = e.data.args;
+    if (html !== previous || scope !== newScope) {
+      scope = newScope;
+      selection = request = null;
+      map.srcdoc = html;
+      previous = html;
+    } else if (reply && request?.id === reply.id) {
+      map.contentWindow.postMessage({type:"golbasi:tileData", ...reply}, window.location.origin);
+      request = null;
+    }
     document.body.style.height = height + "px";
     send("streamlit:setFrameHeight",{height});
   } else if (e.source === map.contentWindow && e.data.type === "golbasi:selection") {
-    send("streamlit:setComponentValue",{value:e.data.value,dataType:"json"});
+    if (!scope) send("streamlit:setComponentValue",{value:e.data.value,dataType:"json"});
+    else {
+      selection = e.data.value;
+      send("streamlit:setComponentValue",{value:{scope, selection, request},dataType:"json"});
+    }
+  } else if (e.source === map.contentWindow && scope && e.data.type === "golbasi:tiles") {
+    request = {id:e.data.id, urls:e.data.urls};
+    send("streamlit:setComponentValue",{value:{scope, selection, request},dataType:"json"});
   }
 });
 send("streamlit:componentReady",{apiVersion:1});

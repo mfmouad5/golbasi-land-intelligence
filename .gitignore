@@ -26,3 +26,5 @@ private/
 *.dbf
 *.shx
 *_PRIVATE*
+
+.streamlit/secrets.toml

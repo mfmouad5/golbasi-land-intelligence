@@ -55,7 +55,7 @@ def _png(rgba):
 EMPTY = _png(np.zeros((SIZE, SIZE, 4), dtype="uint8"))
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=96)
 def tile(runtime, version, scenario, kind, mode, value_class, z, x, y):
     if scenario not in PROFILE_IDS or kind not in {*CLASSES, "support", "sentinel", *BANDS} or mode not in ("full", "safe"):
         raise ValueError("Invalid map layer.")

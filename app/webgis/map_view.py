@@ -1,16 +1,63 @@
 """Offline Folium map rendered by a small local Streamlit event bridge."""
+import base64
+from functools import lru_cache
+import hashlib
 import json
+import os
+import re
+
+import streamlit as st
 
 from branca.element import Element, MacroElement, Template
 import folium
 import shapely as sh
 import streamlit.components.v1 as components
 
-from .core import STAGE
-from .tiles import tile_url
+from .core import HANDOVER, STAGE
+from .tiles import tile, tile_url
 
 
 component = components.declare_component("golbasi_map", path=str(STAGE/"webgis/component"))
+
+COMMUNITY = os.environ.get("GOLBASI_MAP_TRANSPORT") == "streamlit"
+LAYER_ROOT = r"/geo/tiles/approved/[a-z0-9_]+/[a-z_]+/(?:full|safe)/[a-z]+"
+LAYER_TEMPLATES = re.compile(LAYER_ROOT + r"/\{z\}/\{x\}/\{y\}\.png")
+REQUEST_TILE = re.compile(r"(" + LAYER_ROOT + r")/(\d{1,2})/(\d{1,6})/(\d{1,6})\.png")
+
+
+@lru_cache(maxsize=1)
+def browser_assets():
+    vendor = STAGE / "webgis/assets/leaflet"
+    css = (vendor / "leaflet.css").read_text()
+    for path in (vendor / "images").glob("*.png"):
+        inline = base64.b64encode(path.read_bytes()).decode("ascii")
+        css = css.replace(f"images/{path.name}", f"data:image/png;base64,{inline}")
+    leaflet = (vendor / "leaflet.js").read_text().replace("</script", "<\\/script")
+    bridge = (STAGE / "webgis/component/tile-bridge.js").read_text()
+    return f"<style>{css}</style><script>{leaflet}\n</script><script>{bridge}</script>"
+
+
+def render_batch(request, layers):
+    tile_urls = request.get("urls")
+    token = request.get("id")
+    if type(token) is not int or token < 1 or not isinstance(tile_urls, list):
+        return None
+    images = {}
+    for url in tile_urls[:12]:
+        match = REQUEST_TILE.fullmatch(url) if isinstance(url, str) and len(url) <= 160 else None
+        if not match:
+            continue
+        prefix, z, x, y = match.groups()
+        if prefix not in layers or url in images:
+            continue
+        try:
+            data = tile(HANDOVER, *prefix.split("/")[3:], int(z), int(x), int(y))
+        except (ValueError, OSError):
+            continue
+        if len(data) <= 512_000:
+            images[url] = base64.b64encode(data).decode("ascii")
+    return {"id": token, "tiles": images}
+
 
 
 class _Selection(MacroElement):
@@ -74,6 +121,10 @@ def build_map(district, version, scenario, kind="tl", mode="full", classificatio
                       min_lon=left-.35, max_lon=right+.35)
     fmap.default_js = [("leaflet","/geo/assets/leaflet/leaflet.js")]
     fmap.default_css = [("leaflet_css","/geo/assets/leaflet/leaflet.css")]
+    if COMMUNITY:
+        fmap.default_js = []
+        fmap.default_css = []
+        fmap.get_root().header.add_child(Element(browser_assets()), name="golbasi_leaflet")
     dark = theme=="dark"
     fmap.get_root().header.add_child(Element(
         '<meta name="referrer" content="strict-origin-when-cross-origin">' +
@@ -130,5 +181,38 @@ def build_map(district, version, scenario, kind="tl", mode="full", classificatio
     return fmap.get_root().render()
 
 
+@st.fragment
+def _cloud_map_component(key, scope, html, layers, height):
+    value = st.session_state.get(key)
+    reply = None
+    if isinstance(value, dict) and value.get("scope") == scope and isinstance(value.get("request"), dict):
+        reply = render_batch(value["request"], layers)
+    value = component(html=html, height=height, scope=scope, reply=reply, key=key, default=None)
+    if isinstance(value, dict) and value.get("scope") == scope:
+        selection = value.get("selection")
+        if isinstance(selection, dict) and all(type(selection.get(name)) in (int, float)
+                                               for name in ("lat", "lon", "zoom", "event")):
+            selection_key = f"_golbasi_selection_{key}"
+            previous = st.session_state.get(selection_key)
+            if previous is None or previous["event"] != selection["event"]:
+                st.session_state[selection_key] = selection
+                st.rerun()
+
+
 def map_widget(district, *, key, height=540, **kwargs):
-    return component(html=build_map(district,**kwargs),height=height,key=key,default=None)
+    if not COMMUNITY:
+        return component(html=build_map(district,**kwargs),height=height,key=key,default=None)
+    inputs = dict(kwargs)
+    if inputs.get("listings") is not None:
+        inputs["listings"] = inputs["listings"].to_json(orient="records")
+    scope = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:24]
+    cache_key = f"_golbasi_markup_{key}"
+    cached = st.session_state.get(cache_key)
+    if cached is None or cached[0] != scope:
+        html = build_map(district, **kwargs)
+        layers = {template.rsplit("/", 3)[0] for template in LAYER_TEMPLATES.findall(html)}
+        cached = scope, html, layers
+        st.session_state[cache_key] = cached
+    _, html, layers = cached
+    _cloud_map_component(key, scope, html, layers, height)
+    return st.session_state.get(f"_golbasi_selection_{key}")

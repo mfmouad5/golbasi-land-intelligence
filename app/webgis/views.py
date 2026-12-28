@@ -1,6 +1,7 @@
 """Integrated Step 7 analytical modules, separate from the approved model backend."""
 from html import escape
 import json
+import os
 
 import altair as alt
 import numpy as np
@@ -133,8 +134,9 @@ def mapping(ctx,index_only=False):
         src=ctx.version.gis/f"{profile}_valuation.tif"
         counts=index_distribution(src,kind,mode)
         st.bar_chart(pd.DataFrame({"Class":INDEX_NAMES,"Cells":counts}),x="Class",y="Cells",color="#0F766E")
-        st.download_button("Download scenario GeoTIFF",src.read_bytes(),file_name=src.name,
-                           mime="image/tiff",on_click="ignore")
+        if os.environ.get("GOLBASI_MAP_TRANSPORT") != "streamlit":
+            st.download_button("Download scenario GeoTIFF",src.read_bytes(),file_name=src.name,
+                               mime="image/tiff",on_click="ignore")
 
 
 @st.cache_data(max_entries=18,show_spinner=False)
