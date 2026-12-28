@@ -4,6 +4,8 @@ title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
 type: software
 version: "1.0.0"
 license: MIT
+repository-code: "https://github.com/mfmouad5/golbasi-land-intelligence"
+url: "https://golbasi-land-intelligence.streamlit.app/"
 abstract: "Gölbaşı Land Intelligence combines buffered spatial validation, local GIS feature engineering, LightGBM asking-price prediction, and interactive district-scale reference valuation. CME434 Geographic Information Systems. Academic supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab."
 authors:
   - given-names: Mouad

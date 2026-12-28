@@ -4,7 +4,7 @@
 CME434 Geographic Information Systems · Department of Computer Engineering, Karabük University<br>
 **Supervisor · Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
-[![Streamlit launch guide](https://img.shields.io/badge/Streamlit-launch%20guide-FF4B4B?logo=streamlit&logoColor=white)](#live-application)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://golbasi-land-intelligence.streamlit.app/)
 [![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-1682D4)](#zenodo-doi)
 
 Gölbaşı Land Intelligence estimates **land asking price in TL/m²** and maps reference-parcel price indexes for Gölbaşı, Ankara. The interactive workspace supports point valuation, fair-price comparison, GIS feature inspection, scenario comparison, and budget-filtered search over hypothetical grid cells. It provides academic decision support. Predictions are guidance and do not constitute an official appraisal.
@@ -13,7 +13,7 @@ Gölbaşı Land Intelligence estimates **land asking price in TL/m²** and maps 
 | --- | --- |
 | ![Interactive Gölbaşı map showing the modeled asking-price raster](figures/02-interactive-gis-map.png) | ![Gölbaşı median-100 price-index raster in the Web GIS](figures/08-land-price-index.png) |
 
-The screenshots show real outputs from the approved model and project data in restricted reference-parcel mode.
+The screenshots show the approved valuation and index surfaces in the reference-parcel viewer. Map context uses data from © OpenStreetMap contributors (ODbL). [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) · [Scientific source credits](docs/SOURCE_ATTRIBUTION.md)
 
 ## Scientific results
 
@@ -55,7 +55,11 @@ Streamlit serves the application over one port. Leaflet requests display tiles t
 
 ## Live application
 
-The hosted URL is pending external verification. The badge links to these launch instructions until a real URL has been accepted. The intended free host is Streamlit Community Cloud, with `streamlit_app.py` as the entrypoint.
+[Open Gölbaşı Land Intelligence on Streamlit Community Cloud](https://golbasi-land-intelligence.streamlit.app/). If Streamlit prompts for sign-in, use an authorized viewer account.
+
+**Hosted scope.** The hosted Data and Model Management page shows the approved baseline and model information. The team will demonstrate private listing inspection, upload validation, model retraining, refreshed maps, and rollback to the professor using the authorized local application.
+
+### Local reproduction
 
 Run from the repository root with Python 3.14. Install the Debian libraries in [packages.txt](packages.txt) for Linux, and use the pinned dependencies.
 
@@ -73,4 +77,4 @@ An existing verified unpacked pack can be set through `GOLBASI_ASSETS`. On macOS
 
 The version DOI and its badge are pending an approved software release and verification. Repository source and aggregate evidence are prepared for review. The professor-only materials and runtime archive are maintained separately. [Citation metadata](CITATION.cff)
 
-Original project code is MIT-licensed. [Data and third-party attribution](docs/SOURCE_ATTRIBUTION.md)
+The MIT license covers the team’s original code. Third-party components, data, and research artifacts retain their separate terms. [Data and third-party attribution](docs/SOURCE_ATTRIBUTION.md)

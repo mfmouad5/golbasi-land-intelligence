@@ -2,7 +2,7 @@
   "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support",
   "upload_type": "software",
   "version": "1.0.0",
-  "description": "<p>Gölbaşı Land Intelligence is a CME434 Geographic Information Systems research prototype from the Department of Computer Engineering, Karabük University. It combines GIS feature extraction, nested spatial validation and LightGBM land asking-price predictions with an interactive Web GIS. The repository includes code, notebooks and aggregate evidence. Exact reproduction requires authorized research inputs.</p><p>Academic supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.</p><p>The MIT license applies to the team’s original source code. Third-party components, research data and derived GIS assets retain their separate terms.</p>",
+  "description": "<p>Gölbaşı Land Intelligence is a CME434 Geographic Information Systems research prototype from the Department of Computer Engineering, Karabük University. It combines GIS feature extraction, nested spatial validation and LightGBM land asking-price predictions with an interactive Web GIS. The repository includes code, notebooks and aggregate evidence. Exact reproduction requires authorized research inputs.</p><p>Academic supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.</p><p>The MIT license applies to the team’s original source code. Third-party components, research data and derived GIS assets retain their separate terms.</p><p><a href=\"https://github.com/mfmouad5/golbasi-land-intelligence\">Source repository</a> and <a href=\"https://golbasi-land-intelligence.streamlit.app/\">hosted reference-parcel viewer</a>. Private listing inspection and Data and Model Management workflows are demonstrated in the authorized local academic application.</p>",
   "creators": [
     {
       "name": "FADIL, Mouad",
@@ -30,5 +30,5 @@
     "Gölbaşı",
     "Türkiye"
   ],
-  "license": "MIT"
+  "license": "mit"
 }
